@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leonardo Gama | Data Analyst Portfolio</title>
+<meta name="description" content="Leonardo Gama. Data, Business, and Financial Analyst. 8 end-to-end analytics projects across profitability, segmentation, forecasting, and churn." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0f12;
+    --bg-2: #0c1419;
+    --surface: #111b21;
+    --surface-2: #16242c;
+    --border: #1f2f38;
+    --border-2: #284049;
+    --text: #e8eef3;
+    --muted: #94a7b3;
+    --muted-2: #6f8593;
+    --accent: #2dd4bf;
+    --accent-2: #14b8a6;
+    --accent-soft: rgba(45, 212, 191, 0.12);
+    --accent-line: rgba(45, 212, 191, 0.35);
+    --radius: 16px;
+    --maxw: 1120px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(12px);
+    background: rgba(10, 15, 18, 0.78);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  nav.scrolled { border-bottom-color: var(--border); }
+  .nav-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 8px; align-items: center; }
+  .nav-links a {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--accent); }
+  .nav-links a.cta {
+    color: var(--accent);
+    border: 1px solid var(--border-2);
+  }
+  .nav-links a.cta:hover { background: var(--accent-soft); }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border-2);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 8px 10px;
+    cursor: pointer;
+  }
+
+  /* ===== HERO ===== */
+  header.hero {
+    position: relative;
+    padding: 110px 0 90px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -200px;
+    right: -150px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.16), transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -250px;
+    left: -200px;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.08), transparent 65%);
+    pointer-events: none;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    border-radius: 100px;
+    padding: 7px 16px;
+    margin-bottom: 28px;
+  }
+  .pill .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.5);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.45); }
+    70% { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(120deg, var(--accent), #5eead4 60%, var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .lede {
+    font-size: clamp(1.05rem, 2vw, 1.28rem);
+    color: var(--muted);
+    max-width: 680px;
+    margin-bottom: 38px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 64px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    padding: 13px 24px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #05201c; }
+  .btn-primary:hover { background: #5eead4; }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--border-2); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    border-top: 1px solid var(--border);
+    padding-top: 40px;
+  }
+  .stat .num {
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat .num .accent { color: var(--accent); }
+  .stat .label {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 96px 0; scroll-margin-top: 70px; }
+  section.alt { background: var(--bg-2); }
+  .sec-head { max-width: 640px; margin-bottom: 56px; }
+  .sec-head h2 {
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .sec-head p { color: var(--muted); font-size: 1.05rem; }
+
+  /* ===== SKILLS ===== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .skill-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-2);
+    background: var(--surface-2);
+  }
+  .skill-card .ico {
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border-radius: 11px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .skill-card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 12px; }
+  .skill-card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* ===== PROJECTS ===== */
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+  .filter-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 9px 18px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .filter-btn:hover { color: var(--text); border-color: var(--border-2); }
+  .filter-btn.active { color: #05201c; background: var(--accent); border-color: var(--accent); }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .project-card:hover { transform: translateY(-4px); border-color: var(--border-2); }
+  .project-card.hide { display: none; }
+
+  .featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--surface), var(--bg-2));
+    border-color: var(--border-2);
+    margin-bottom: 24px;
+  }
+  .proj-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .project-card h3 {
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .featured h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 9px;
+  }
+  .project-card p.desc { color: var(--muted); font-size: 0.96rem; margin-bottom: 20px; flex: 1; }
+
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    margin-bottom: 20px;
+  }
+  .pipeline .step {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border-2);
+    border-radius: 7px;
+    padding: 6px 11px;
+    white-space: nowrap;
+  }
+  .pipeline .arrow { color: var(--accent); font-size: 0.9rem; }
+
+  .proj-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--accent);
+    align-self: flex-start;
+    transition: gap 0.2s ease;
+  }
+  .proj-link:hover { gap: 13px; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-wrap { max-width: 640px; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 16px 22px;
+    font-weight: 600;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .contact-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .contact-card .ico { color: var(--accent); display: grid; place-items: center; }
+  .contact-card small { display: block; color: var(--muted-2); font-weight: 400; font-size: 0.78rem; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 34px 0;
+    color: var(--muted-2);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  /* ===== REVEAL ANIMATION ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal.d1 { transition-delay: 0.08s; }
+  .reveal.d2 { transition-delay: 0.16s; }
+  .reveal.d3 { transition-delay: 0.24s; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 880px) {
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
+  }
+  @media (max-width: 640px) {
+    .nav-toggle { display: block; }
+    .nav-links {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      background: rgba(12, 20, 25, 0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 12px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .nav-links.open { max-height: 380px; padding: 12px; }
+    .nav-inner { position: relative; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+    header.hero { padding: 70px 0 70px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#about" class="logo">LG<span>.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="about">
+  <div class="wrap">
+    <div class="pill reveal"><span class="dot"></span> Open to analyst roles · Remote, hybrid, or on-site</div>
+    <div class="eyebrow reveal">Data Analyst · Business Analyst · Financial Analyst</div>
+    <h1 class="reveal d1">Hi, I'm <span class="grad">Leonardo Gama</span></h1>
+    <p class="lede reveal d2">I start from a business question, not a dataset, and end with a recommendation and a number. Recent BBA grad with 8 end-to-end analytics projects across profitability, segmentation, forecasting, and churn. Bilingual (English and Portuguese), U.S. permanent resident.</p>
+    <div class="btn-row reveal d3">
+      <a href="./LeonardoGama_Resume_Master.pdf" class="btn btn-primary" download>↓ Download Resume</a>
+      <a href="#projects" class="btn btn-ghost">View Projects</a>
+      <a href="https://www.linkedin.com/in/leonardo-gama-a99648279/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="num" data-target="8" data-suffix="">0</div><div class="label">Projects Shipped</div></div>
+      <div class="stat"><div class="num" data-target="3.5" data-decimals="1">0</div><div class="label">GPA</div></div>
+      <div class="stat"><div class="num" data-target="2" data-suffix="M+"><span class="accent">0</span></div><div class="label">Rows Analyzed</div></div>
+      <div class="stat"><div class="num">EN<span class="accent"> · </span>PT</div><div class="label">Bilingual</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- SKILLS -->
+<section class="alt" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Capabilities</div>
+      <h2>Technical toolkit</h2>
+      <p>What I use to turn business questions into decisions. Built across 8 shipped projects.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="ico">&lt;/&gt;</div>
+        <h3>Programming &amp; query</h3>
+        <p>SQL, Python, R, DAX, and M (Power Query). Comfortable moving from raw tables to a clean analytical model.</p>
+      </div>
+      <div class="skill-card reveal d1">
+        <div class="ico">▦</div>
+        <h3>BI &amp; visualization</h3>
+        <p>Power BI, Power Query, Excel dashboards, Matplotlib, Seaborn, Altair, Folium, Streamlit.</p>
+      </div>
+      <div class="skill-card reveal d2">
+        <div class="ico">$</div>
+        <h3>Financial &amp; business analysis</h3>
+        <p>Financial modeling, ARIMA forecasting, variance analysis, P&amp;L and margin analysis, pricing, customer profitability, RFM, Pareto.</p>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ico">◈</div>
+        <h3>Machine learning</h3>
+        <p>Scikit-learn (Random Forest, KMeans, Decision Tree), Pandas, NumPy, EDA, ETL, churn prediction, time-series forecasting.</p>
+      </div>
+      <div class="skill-card reveal d1">
+        <div class="ico">✦</div>
+        <h3>AI as coworker</h3>
+        <p>Claude AI through the Power BI Modeling MCP (XMLA endpoint). AI-assisted DAX authoring with human review of every measure.</p>
+      </div>
+      <div class="skill-card reveal d2">
+        <div class="ico">⚙</div>
+        <h3>Methodology &amp; platforms</h3>
+        <p>CRISP-DM, SQL Server (SSMS), Jupyter, Git and GitHub, KPI development, stakeholder reporting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Portfolio</div>
+      <h2>Applied work &amp; projects</h2>
+      <p>Each project starts with a business question and ends with a specific recommendation and a number. Scoped, built, and shipped end to end.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="powerbi">Power BI</button>
+      <button class="filter-btn" data-filter="python">Python</button>
+      <button class="filter-btn" data-filter="sql">SQL</button>
+      <button class="filter-btn" data-filter="ml">Machine Learning</button>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- FEATURED -->
+      <article class="project-card featured reveal" data-cat="python ml">
+        <div class="proj-eyebrow">Latest Project · May 2026</div>
+        <h3>Olist RFM Customer Segmentation: Brazilian E-Commerce</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn (KMeans)</span><span class="tag">Matplotlib</span>
+        </div>
+        <div class="pipeline">
+          <span class="step">Raw orders</span><span class="arrow">→</span>
+          <span class="step">RFM scoring</span><span class="arrow">→</span>
+          <span class="step">11 segments</span><span class="arrow">→</span>
+          <span class="step">KMeans (k=4)</span><span class="arrow">→</span>
+          <span class="step">Opportunity sizing</span>
+        </div>
+        <p class="desc">Segmented 93,357 customers (R$ 15.4M revenue, 2016 to 2018) with RFM in Python, running two scoring methods in parallel. Caught a bug in the reference tutorial that aggregated by customer_id instead of customer_unique_id, which had collapsed Frequency to 1 for every customer, and fixed it. Quantified R$ 1.88M of addressable opportunity, about 12% of revenue, across 11 segments. The largest single play: convert 7,232 Potential Loyalists into repeat buyers inside the 30-day window, worth R$ 634K, validated by KMeans (k=4) on log-RFM.</p>
+        <a href="https://github.com/Leomgama/OlistRFM" target="_blank" rel="noopener" class="proj-link">View on GitHub →</a>
+      </article>
+
+      <!-- 2 -->
+      <article class="project-card reveal" data-cat="powerbi sql">
+        <div class="proj-eyebrow">AI-Assisted BI · Apr 2026</div>
+        <h3>AdventureWorks DTC Customer Profitability</h3>
+        <div class="tags">
+          <span class="tag">Claude AI</span><span class="tag">Power BI Modeling MCP</span><span class="tag">DAX</span><span class="tag">SQL Server</span>
+        </div>
+        <div class="pipeline">
+          <span class="step">SQL Server</span><span class="arrow">→</span>
+          <span class="step">Power BI model (MCP)</span><span class="arrow">→</span>
+          <span class="step">22 DAX measures</span><span class="arrow">→</span>
+          <span class="step">Dashboards</span>
+        </div>
+        <p class="desc">Built a customer profitability model on AdventureWorksDW2022 (60,398 DTC rows, 18,484 customers). Used Claude through the Power BI Modeling MCP to write 22 DAX measures and 5 calculated columns in the live model, and reviewed every expression. Caught a reserved-word collision and a heavy calculated column before they shipped. Found the top 20% of customers drove 66.3% of revenue, and mid-income $40 to 100K customers drove 62% of profit ($7.5M of $12M).</p>
+        <a href="https://github.com/Leomgama/DTC-Customer-Profitability-Claude" target="_blank" rel="noopener" class="proj-link">View on GitHub →</a>
+      </article>
+
+      <!-- 3 -->
+      <article class="project-card reveal" data-cat="sql powerbi">
+        <div class="proj-eyebrow">Nov 2025</div>
+        <h3>S&amp;P 500 Financial Performance: Post-Pandemic Recovery</h3>
+        <div class="tags">
+          <span class="tag">SQL Server</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">R (ARIMA)</span>
+        </div>
+        <div class="pipeline">
+          <span class="step">SQL Server</span><span class="arrow">→</span>
+          <span class="step">DAX + R (ARIMA)</span><span class="arrow">→</span>
+          <span class="step">6 dashboards</span>
+        </div>
+        <p class="desc">Financial-statement analysis for about 500 S&amp;P 500 companies in SQL Server and Power BI, with 13 DAX measures. Quantified aggregate revenue growth from $5.6T to $13.1T and net income margin from 8% to 11%, with full P&amp;L decomposition and YoY variance across 6 dashboards. Built an ARIMA model in R, connected to Power BI, to project 4 quarters of forward revenue with confidence bands.</p>
+        <a href="https://github.com/Leomgama/sp500-financial-performance-2020-2021" target="_blank" rel="noopener" class="proj-link">View on GitHub →</a>
+      </article>
+
+      <!-- 4 -->
+      <article class="project-card reveal" data-cat="sql powerbi">
+        <div class="proj-eyebrow">Oct 2025</div>
+        <h3>AdventureWorks: U.S. Sales &amp; Profitability</h3>
+        <div class="tags">
+          <span class="tag">SQL Server</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span>
+        </div>
+        <p class="desc">U.S.-focused profitability model from AdventureWorksDW2022 (33,400 USD transactions) with 20 DAX measures: Revenue YTD, Profit Margin %, Pareto ranking, and 3-month rolling averages, across 3 dashboards. Found Western regions drove revenue through volume while Eastern regions delivered higher margins, and Accessories ran 62.6% margin vs 41 to 45% for Bikes.</p>
+        <a href="https://github.com/Leomgama/US-Sales-Performance-AdventureWorks" target="_blank" rel="noopener" class="proj-link">View on GitHub →</a>
+      </article>
+
+      <!-- 5 -->
+      <article class="project-card reveal" data-cat="python">
+        <div class="proj-eyebrow">Mar 2026</div>
+        <h3>BF LUBS: Revenue/Volume Variance Diagnostic</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span>
+        </div>
+        <p class="desc">Diagnosed a paradox in 601,836 lubricant transactions (2018 to 2024) where revenue grew while volume fell. Used IQR outlier detection with an operational filter (excluded values above the 20,000L vehicle capacity) plus Pareto analysis, and showed one region-market-customer combination drove 28.95% of total volume loss. Wrote 5 retention recommendations naming specific accounts and the flagship product.</p>
+        <a href="https://github.com/Leomgama/bf-lubs-sales-volume-decline-analysis" target="_blank" rel="noopener" class="proj-link">View on GitHub →</a>
+      </article>
+
+      <!-- 6 -->
+      <article class="project-card reveal" data-cat="python ml">
+        <div class="proj-eyebrow">Apr 2026</div>
+        <h3>Customer Retention Analytics: B2B Distributor</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span>
+        </div>
+        <p class="desc">Churn risk-scoring system from 11,233 sales records and 544 customer profiles. Trained a Random Forest classifier and scored every active 2025 account by risk tier. Found days-since-last-purchase was the strongest signal (about 20% feature importance) and month-to-month customers churn at 2x the rate of annual contracts. Recommended a 60-day silence flag and contract-tier incentives.</p>
+        <a href="https://github.com/Leomgama/CustomerChurn" target="_blank" rel="noopener" class="proj-link">View on GitHub →</a>
+      </article>
+
+      <!-- 7 -->
+      <article class="project-card reveal" data-cat="python">
+        <div class="proj-eyebrow">Mar 2026</div>
+        <h3>BF LUBS: Logistics Cost-Impact Analysis</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Folium</span><span class="tag">OpenRouteService API</span>
+        </div>
+        <div class="pipeline">
+          <span class="step">Delivery data</span><span class="arrow">→</span>
+          <span class="step">OpenRouteService API</span><span class="arrow">→</span>
+          <span class="step">Route simulation</span><span class="arrow">→</span>
+          <span class="step">Cost impact</span>
+        </div>
+        <p class="desc">Route-simulation tool that called the OpenRouteService API across 6 delivery days. Quantified that an emergency branch change added 4,728 km to the weekly route (+85.6%, from 5,522 km to 10,250 km). Recommended tighter inventory control and pre-built contingency routes.</p>
+        <a href="https://github.com/Leomgama/RouteAnalysis" target="_blank" rel="noopener" class="proj-link">View on GitHub →</a>
+      </article>
+
+      <!-- 8 -->
+      <article class="project-card reveal" data-cat="python ml">
+        <div class="proj-eyebrow">Mar 2026</div>
+        <h3>Customer Geographic Segmentation &amp; Auto-Classification</h3>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Folium</span>
+        </div>
+        <p class="desc">Segmentation pipeline combining unsupervised KMeans (5 geographic divisions chosen by the elbow method) with a supervised Decision Tree, so new customers route to the correct commercial division automatically.</p>
+        <a href="https://github.com/Leomgama/CustomerClassification" target="_blank" rel="noopener" class="proj-link">View on GitHub →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="alt" id="contact">
+  <div class="wrap contact-wrap">
+    <div class="reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2 style="font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px;">Let's connect</h2>
+      <p style="color: var(--muted); font-size: 1.05rem;">I'm looking for a full-time analyst role in data, business, or finance: remote, hybrid, or on-site. If you have an opening or just want to connect, get in touch.</p>
+    </div>
+    <div class="contact-links reveal d1">
+      <a href="mailto:leomangabeiragama@gmail.com" class="contact-card">
+        <span class="ico">✉</span>
+        <span>Email<small>leomangabeiragama@gmail.com</small></span>
+      </a>
+      <a href="https://www.linkedin.com/in/leonardo-gama-a99648279/" target="_blank" rel="noopener" class="contact-card">
+        <span class="ico">in</span>
+        <span>LinkedIn<small>/in/leonardo-gama-a99648279</small></span>
+      </a>
+      <a href="https://github.com/Leomgama" target="_blank" rel="noopener" class="contact-card">
+        <span class="ico">⌥</span>
+        <span>GitHub<small>/Leomgama</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Leonardo Gama · Oak Hill, OH · Every project ends with a recommendation and a number.</div>
+</footer>
+
+<script>
+  // ----- Mobile nav -----
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
+
+  // ----- Nav background on scroll -----
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // ----- Count-up animation -----
+  function animateCount(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const suffix = el.dataset.suffix || '';
+    const hasAccent = el.querySelector('.accent') !== null;
+    const duration = 1500;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = (target * eased).toFixed(decimals);
+      if (hasAccent) {
+        el.innerHTML = '<span class="accent">' + val + '</span>' + suffix;
+      } else {
+        el.textContent = val + suffix;
+      }
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ----- Reveal on scroll + trigger counters -----
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.num[data-target]').forEach(animateCount);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ----- Active nav highlight -----
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const linkMap = {};
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    linkMap[a.getAttribute('href').slice(1)] = a;
+  });
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        Object.values(linkMap).forEach(a => a.classList.remove('active'));
+        const link = linkMap[entry.target.id];
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => navObserver.observe(s));
+
+  // ----- Project filter -----
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.projects-grid .project-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        const cats = card.dataset.cat || '';
+        const show = f === 'all' || cats.split(' ').includes(f);
+        card.classList.toggle('hide', !show);
+      });
+    });
+  });
+</script>
+
+</body  
